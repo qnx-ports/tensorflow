@@ -764,6 +764,7 @@ target_link_libraries(tensorflow-lite
     absl::strings
     absl::synchronization
     absl::variant
+    absl::log_internal_message
     farmhash
     fft2d_fftsg2d
     flatbuffers::flatbuffers
@@ -799,6 +800,14 @@ if(TFLITE_ENABLE_INSTALL)
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
   )
+  if(TFLITE_ENABLE_XNNPACK)
+    install(
+      TARGETS xnnpack-delegate
+      EXPORT ${PROJECT_NAME}Targets
+      LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+      ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    )
+  endif()
 
   foreach(hdr ${_ALL_TFLITE_HDRS})
     get_filename_component(dir ${hdr} DIRECTORY)
